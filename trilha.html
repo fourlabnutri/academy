@@ -7,8 +7,9 @@
 <script type="module">
 import { supabase, $, esc, guard, shell, qs, fmtDur, capaAula } from "./assets/app.js";
 const p = await guard(); if (!p) throw 0;
-shell(p, "inicio");
-const id = qs("id");
+shell(p, "trilha?slug=carboidratos-endurance");
+let id = qs("id");
+if (!id && qs("slug")) id = (await supabase.from("academy_trilhas").select("id").eq("slug", qs("slug")).maybeSingle()).data?.id;
 const [{ data: t }, { data: aulas }, { data: prog }] = await Promise.all([
   supabase.from("academy_trilhas").select("*").eq("id", id).maybeSingle(),
   supabase.from("academy_aulas").select("id,titulo,professor,duracao_seg,resumo,panda_video_id").eq("trilha_id", id).eq("etapa", "publicado").order("ordem"),
