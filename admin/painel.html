@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR" class="hub"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="../favicon.ico"><link rel="stylesheet" href="../assets/academy.css?v=1113a"><link rel="stylesheet" href="../assets/admin-hub.css?v=1202"><script src="../config.js"></script><title>Painel · FourLab Academy</title></head>
+<!doctype html><html lang="pt-BR" class="hub"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="../favicon.ico"><link rel="stylesheet" href="../assets/academy.css?v=1113a"><link rel="stylesheet" href="../assets/admin-hub.css?v=1203"><script src="../config.js"></script><title>Painel · FourLab Academy</title></head>
 <body><div class="shell"><div></div><main><div class="topbar"><span class="crumb">FourLab Academy · Administração</span><span class="avatar" id="meAv"></span></div>
 <section class="view">
   <div class="page-head"><div><h1>Painel</h1></div></div>
@@ -61,7 +61,7 @@ const rank = (pares, n = 8) => { const top = pares.slice(0, n), max = Math.max(1
 const colunas = (pares) => { const max = Math.max(1, ...pares.map((x) => x[1])); const iTop = pares.findIndex((x) => x[1] === max);
   return pares.map(([k, v], i) => `<div class="c${i === iTop ? " top" : ""}"><b>${v || ""}</b><i style="height:${Math.max(4, v / max * 150)}px"></i><span>${esc(k)}</span></div>`).join(""); };
 const gauge = (pct, txt) => { const a = Math.PI * (1 - pct), x = 100 + 80 * Math.cos(a), y = 100 - 80 * Math.sin(a);
-  return `<svg viewBox="0 0 200 110"><defs><linearGradient id="gg"><stop offset="0" stop-color="#e96709"/><stop offset="1" stop-color="#fdcc03"/></linearGradient></defs><path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="rgba(26,19,21,.08)" stroke-width="18" stroke-linecap="round"/>${pct > 0 ? `<path d="M20 100 A80 80 0 0 1 ${x.toFixed(1)} ${y.toFixed(1)}" fill="none" stroke="url(#gg)" stroke-width="18" stroke-linecap="round"/>` : ""}</svg><div class="gv">${Math.round(pct * 100)}%</div><div class="gl">${txt}</div>`; };
+  return `<svg viewBox="0 0 200 110"><defs><linearGradient id="gg"><stop offset="0" stop-color="#e96709"/><stop offset="1" stop-color="#fdcc03"/></linearGradient></defs><path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="18" stroke-linecap="round"/>${pct > 0 ? `<path d="M20 100 A80 80 0 0 1 ${x.toFixed(1)} ${y.toFixed(1)}" fill="none" stroke="url(#gg)" stroke-width="18" stroke-linecap="round"/>` : ""}</svg><div class="gv">${Math.round(pct * 100)}%</div><div class="gl">${txt}</div>`; };
 
 async function load() {
   const [{ data: pr }, { data: tp }, { data: pg }, { data: uso }, { data: au }] = await Promise.all([
