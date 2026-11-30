@@ -35,8 +35,8 @@ async function carregar() {
   if (!live) return;
   $("#t").textContent = live.titulo;
   const zoom = isZoom(live.yt_id);
-  $("#sub").textContent = [live.professor, live.inicio && dataLonga(live.inicio), zoom && "ao vivo pelo Zoom"].filter(Boolean).join(" · ");
   const ms = live.inicio ? new Date(live.inicio) - Date.now() : null;
+  $("#sub").textContent = [live.professor, live.inicio && dataLonga(live.inicio), zoom && "ao vivo pelo Zoom", !zoom && ms !== null && ms < -80 * 60000 && "gravação completa"].filter(Boolean).join(" · ");
   $("#zoomInfo").hidden = !zoom;
   if (zoom) {
     const acabou = (ms !== null && ms < -80 * 60000) || (live.aulas_liberam_em && new Date(live.aulas_liberam_em) <= Date.now());
@@ -61,8 +61,9 @@ async function carregar() {
     videoAtual = null;
     $("#video").innerHTML = `<div class="lv-wait" style="--img:url('/assets/live/capa.jpg')"><b>${ms === null ? "Em breve" : ms > 0 ? "Começa em " + falta(ms) : "A transmissão vai começar"}</b></div>`;
   }
-  $("#badge").textContent = noAr && ms <= 0 ? "● Ao vivo" : "Aula inaugural";
-  $("#abrir").hidden = !noAr; $("#abrir").textContent = "Assistir e comentar no YouTube"; if (noAr) $("#abrir").href = "https://www.youtube.com/watch?v=" + encodeURIComponent(live.yt_id);
+  const gravada = ms !== null && ms < -80 * 60000;
+  $("#badge").textContent = gravada ? "Aula inaugural · gravação" : noAr && ms <= 0 ? "● Ao vivo" : "Aula inaugural";
+  $("#abrir").hidden = !noAr; $("#abrir").textContent = ms !== null && ms < -80 * 60000 ? "Abrir no YouTube" : "Assistir e comentar no YouTube"; if (noAr) $("#abrir").href = "https://www.youtube.com/watch?v=" + encodeURIComponent(live.yt_id);
 }
 await carregar();
 setInterval(carregar, 15000);
