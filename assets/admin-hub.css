@@ -1,0 +1,67 @@
+/* Administração do Academy no visual do Hub FourLab (claro, vidro, um destaque laranja) */
+html.hub{
+  --paper:#efe9e3; --card:rgba(255,255,255,.62); --surface-2:rgba(26,19,21,.06); --line:rgba(26,19,21,.08);
+  --ink:#1a1315; --ink-2:#4a3f44; --muted:#8a7c72;
+  --orange-soft:#fdebdc; --purple-soft:#f3e6ef; --green:#0f7a3d; --green-soft:#dbf3e4; --red:#c0392b; --red-soft:#fdeceb;
+  --amber:#b98900; --amber-soft:#fff4cc;
+  --shadow:0 1px 0 rgba(255,255,255,.9) inset,0 10px 40px rgba(60,30,20,.07);
+}
+html.hub body{background:#efe9e3;color:var(--ink)}
+html.hub body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;
+  background:radial-gradient(38% 34% at 78% 8%,rgba(233,103,9,.22),transparent 70%),radial-gradient(30% 30% at 12% 70%,rgba(115,27,88,.16),transparent 70%),radial-gradient(26% 26% at 60% 92%,rgba(253,204,3,.18),transparent 70%);filter:blur(10px)}
+html.hub .card,html.hub .glass{background:rgba(255,255,255,.58);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid rgba(255,255,255,.75);border-radius:26px;box-shadow:var(--shadow)}
+html.hub input,html.hub select,html.hub textarea{background:rgba(255,255,255,.85);color:var(--ink);border-color:rgba(26,19,21,.1)}
+html.hub .search{background:rgba(255,255,255,.85);border-color:transparent}
+html.hub .btn-ghost{background:rgba(255,255,255,.7);border-color:rgba(26,19,21,.08);color:var(--ink)}
+html.hub .staff-note{background:var(--orange-soft);color:var(--ink)}
+html.hub .adm-fly{background:#fff;color:var(--ink)}
+html.hub dialog.card{background:#fff}
+html.hub .page-head h1{font-size:34px;letter-spacing:-.8px}
+
+/* ---- componentes do dashboard ---- */
+.hk{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:16px;margin-bottom:16px}
+.k{padding:22px 24px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.k .lbl{font-size:12px;font-weight:600;color:var(--muted)}
+.k .val{font-family:var(--font-title);font-size:36px;font-weight:700;letter-spacing:-1px;line-height:1.05;font-variant-numeric:tabular-nums}
+.k .foot{font-size:11.5px;color:var(--muted);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.k.hot{background:linear-gradient(140deg,#e96709 0%,#f28a0c 60%,#f7a21b 100%)!important;color:#fff;border:0!important;box-shadow:0 14px 40px rgba(233,103,9,.28)!important}
+.k.hot .lbl,.k.hot .foot{color:rgba(255,255,255,.85)}
+.pill2{display:inline-flex;align-items:center;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--green-soft);color:var(--green)}
+.pill2.r{background:var(--red-soft);color:var(--red)}
+.k.hot .pill2{background:rgba(255,255,255,.22);color:#fff}
+.hg{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin-bottom:16px}
+.hg3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:16px}
+.bx{padding:22px 24px;min-width:0}
+.bx h2{font-size:15px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center}
+.bx h2 small{font-family:var(--font-body);font-size:12px;color:var(--muted);font-weight:600}
+/* colunas: a maior em laranja, as outras listradas */
+.cols{display:flex;align-items:flex-end;gap:8px;height:190px;padding-top:22px}
+.cols .c{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;min-width:0}
+.cols .c i{display:block;width:100%;max-width:46px;border-radius:12px 12px 6px 6px;background:repeating-linear-gradient(135deg,rgba(26,19,21,.1) 0 5px,rgba(26,19,21,.04) 5px 10px);position:relative}
+.cols .c.top i{background:linear-gradient(180deg,#f7a21b,#e96709)}
+.cols .c b{font-size:11px;font-weight:800}
+.cols .c span{font-size:10.5px;color:var(--muted);white-space:nowrap}
+/* gauge semicírculo */
+.gauge{display:flex;flex-direction:column;align-items:center;gap:4px}
+.gauge svg{width:100%;max-width:240px}
+.gauge .gv{font-family:var(--font-title);font-size:34px;font-weight:700;margin-top:-58px}
+.gauge .gl{font-size:12px;color:var(--muted)}
+/* ranking */
+.rk{display:flex;flex-direction:column;gap:9px}
+.rk .r{display:grid;grid-template-columns:1fr 2fr auto;gap:10px;align-items:center;font-size:12.5px}
+.rk .r span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rk .r i{display:block;height:8px;border-radius:99px;background:rgba(26,19,21,.08);overflow:hidden}
+.rk .r i u{display:block;height:100%;border-radius:99px;background:var(--grad-bar)}
+.rk .r b{font-variant-numeric:tabular-nums}
+/* abas e filtros */
+.tabs2{display:inline-flex;background:rgba(26,19,21,.06);border-radius:999px;padding:3px;margin-bottom:18px}
+.tabs2 button{border:0;background:none;padding:8px 16px;border-radius:999px;font-size:12.5px;font-weight:700;color:var(--ink-2);cursor:pointer;font-family:inherit}
+.tabs2 button.on{background:#fff;color:var(--ink);box-shadow:0 2px 10px rgba(26,19,21,.1)}
+.tb{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.tb .search{flex:1}
+.tbl2{overflow-x:auto}
+.tbl2 table td{border-bottom:1px solid rgba(26,19,21,.06);font-size:12.5px}
+.tbl2 .addr{min-width:260px;line-height:1.4}
+.tbl2 .falta{color:var(--red);font-weight:700}
+@media (max-width:1000px){.hk,.hg,.hg3{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.hk,.hg,.hg3{grid-template-columns:1fr}}

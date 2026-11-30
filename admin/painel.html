@@ -1,26 +1,49 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="../favicon.ico"><link rel="stylesheet" href="../assets/academy.css?v=1113a"><script src="../config.js"></script><title>Painel · FourLab Academy</title></head>
+<!doctype html><html lang="pt-BR" class="hub"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="../favicon.ico"><link rel="stylesheet" href="../assets/academy.css?v=1113a"><link rel="stylesheet" href="../assets/admin-hub.css?v=1201"><script src="../config.js"></script><title>Painel · FourLab Academy</title></head>
 <body><div class="shell"><div></div><main><div class="topbar"><span class="crumb">FourLab Academy · Administração</span><span class="avatar" id="meAv"></span></div>
 <section class="view">
-  <div class="page-head"><div><h1>Painel</h1><div class="sub">Cadastros, membros fundadores e fórum.</div></div><button class="btn btn-ghost btn-sm" id="csv">Exportar cadastros (CSV)</button></div>
-  <div class="stats3 adm-kpis" id="kpis"></div>
-  <div class="adm-grid">
-    <section class="card"><h2 class="adm-h">Cadastros por dia</h2><div id="dias"></div></section>
-    <section class="card"><h2 class="adm-h">Profissão</h2><div id="prof"></div><h2 class="adm-h" style="margin-top:18px">Modalidade</h2><div id="mod"></div></section>
+  <div class="page-head"><div><h1>Painel</h1></div></div>
+  <div class="tabs2" id="tabs"><button class="on" data-t="geral">Visão geral</button><button data-t="pros">Profissionais</button><button data-t="forum">Fórum</button></div>
+
+  <div data-p="geral">
+    <div class="hk" id="kpis"></div>
+    <div class="hg">
+      <section class="glass bx"><h2>Cadastros por semana <small id="semTot"></small></h2><div class="cols" id="sem"></div></section>
+      <section class="glass bx"><h2>Endereços completos</h2><div class="gauge" id="gauge"></div></section>
+    </div>
+    <div class="hg3">
+      <section class="glass bx"><h2>Estados</h2><div class="rk" id="uf"></div></section>
+      <section class="glass bx"><h2>Profissão</h2><div class="rk" id="prof"></div></section>
+      <section class="glass bx"><h2>Modalidade</h2><div class="rk" id="mod"></div></section>
+    </div>
+    <div class="hg">
+      <section class="glass bx"><h2>Acessos por dia <small>30 dias</small></h2><div class="cols" id="acc"></div></section>
+      <section class="glass bx"><h2>Aulas mais concluídas</h2><div class="rk" id="aulasRk"></div></section>
+    </div>
   </div>
-  <section class="card tbl" style="margin-top:20px">
-    <div class="adm-tbh"><h2 class="adm-h">Profissionais</h2><input class="search" id="q" placeholder="Buscar nome, e-mail, cidade ou registro"></div>
-    <table><thead><tr><th>Nº</th><th>Profissional</th><th>Registro</th><th>Cidade</th><th>Origem</th><th>Cadastro</th><th></th></tr></thead><tbody id="rows"></tbody></table>
-  </section>
-  <section class="card tbl" style="margin-top:20px">
-    <div class="adm-tbh"><h2 class="adm-h">Fórum</h2><a class="btn btn-primary btn-sm" href="../forum">Abrir fórum</a></div>
-    <form id="ed" class="ftform" hidden style="display:flex;flex-direction:column;gap:12px;padding:0 4px 16px">
-      <div class="field"><label for="edCat">Categoria</label><select id="edCat"><option value="caso">Casos clínicos</option><option value="duvida">Dúvidas</option><option value="debate">Debates das aulas</option><option value="fourlab">Fale com a FourLab</option></select></div>
-      <div class="field"><label for="edTit">Título</label><input id="edTit" maxlength="160" required></div>
-      <div class="field"><label for="edTxt">Texto</label><textarea id="edTxt" rows="8" maxlength="8000" required></textarea></div>
-      <div style="display:flex;gap:10px"><button class="btn btn-primary btn-sm">Salvar tópico</button><button type="button" class="btn btn-ghost btn-sm" id="edX">Cancelar</button></div>
-    </form>
-    <table><thead><tr><th>Tópico</th><th>Autor</th><th>Respostas</th><th>Última</th><th></th></tr></thead><tbody id="forum"></tbody></table>
-  </section>
+
+  <div data-p="pros" hidden>
+    <div class="tb">
+      <div class="tabs2" id="fEnd" style="margin:0"><button class="on" data-f="todos">Todos</button><button data-f="com">Com endereço</button><button data-f="sem">Sem endereço</button></div>
+      <input class="search" id="q" placeholder="Buscar nome, e-mail, cidade, UF ou registro">
+      <button class="btn btn-ghost btn-sm" id="csv">Exportar CSV</button>
+    </div>
+    <section class="glass bx tbl2">
+      <table><thead><tr><th>Nº</th><th>Profissional</th><th>Celular</th><th>Registro</th><th>Endereço completo</th><th>Cadastro</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+    </section>
+  </div>
+
+  <div data-p="forum" hidden>
+    <section class="glass bx tbl2">
+      <div class="adm-tbh"><h2 class="adm-h">Fórum</h2><a class="btn btn-primary btn-sm" href="../forum">Abrir fórum</a></div>
+      <form id="ed" class="ftform" hidden style="display:flex;flex-direction:column;gap:12px;padding:0 4px 16px">
+        <div class="field"><label for="edCat">Categoria</label><select id="edCat"><option value="caso">Casos clínicos</option><option value="duvida">Dúvidas</option><option value="debate">Debates das aulas</option><option value="fourlab">Fale com a FourLab</option></select></div>
+        <div class="field"><label for="edTit">Título</label><input id="edTit" maxlength="160" required></div>
+        <div class="field"><label for="edTxt">Texto</label><textarea id="edTxt" rows="8" maxlength="8000" required></textarea></div>
+        <div style="display:flex;gap:10px"><button class="btn btn-primary btn-sm">Salvar tópico</button><button type="button" class="btn btn-ghost btn-sm" id="edX">Cancelar</button></div>
+      </form>
+      <table><thead><tr><th>Tópico</th><th>Autor</th><th>Respostas</th><th>Última</th><th></th></tr></thead><tbody id="forum"></tbody></table>
+    </section>
+  </div>
 </section></main></div>
 <script type="module">
 import { supabase, $, esc, guard, shell, fmtDate, isStaff } from "../assets/app.js";
@@ -28,41 +51,73 @@ const p = await guard(); if (!p) throw 0;
 if (!isStaff(p)) { location.replace("../inicio"); throw 0; }
 shell(p, "admin/painel");
 const podeSuspender = ["comercial", "admin"].includes(p.role);
-let pros = [], tops = [];
-const conta = (arr, k) => { const o = {}; arr.forEach((x) => { const v = x[k] || "Não informado"; o[v] = (o[v] || 0) + 1; }); return Object.entries(o).sort((a, b) => b[1] - a[1]); };
-const barras = (pares) => { const max = Math.max(1, ...pares.map((x) => x[1])); return pares.map(([k, n]) => `<div class="adm-row"><span>${esc(k)}</span><i style="width:${n / max * 100}%"></i><b>${n}</b></div>`).join("") || '<p class="muted">Sem dados.</p>'; };
+let pros = [], tops = [], fEnd = "todos";
+const DIA = 864e5, agora = Date.now();
+const nf = (n) => Number(n || 0).toLocaleString("pt-BR");
+const temEnd = (x) => !!(x.logradouro && x.numero && x.cep && x.cidade);
+const endereco = (x) => [[x.logradouro, x.numero].filter(Boolean).join(", "), x.complemento, x.bairro, [x.cidade, x.uf].filter(Boolean).join("/"), x.cep && "CEP " + x.cep].filter(Boolean).join(" · ");
+const conta = (arr, f) => { const o = {}; arr.forEach((x) => { const v = (f(x) || "").trim() || "Não informado"; o[v] = (o[v] || 0) + 1; }); return Object.entries(o).sort((a, b) => b[1] - a[1]); };
+const rank = (pares, n = 8) => { const top = pares.slice(0, n), max = Math.max(1, ...top.map((x) => x[1])); return top.map(([k, v]) => `<div class="r"><span title="${esc(k)}">${esc(k)}</span><i><u style="width:${v / max * 100}%"></u></i><b>${nf(v)}</b></div>`).join("") || '<p class="muted">Sem dados.</p>'; };
+const colunas = (pares) => { const max = Math.max(1, ...pares.map((x) => x[1])); const iTop = pares.findIndex((x) => x[1] === max);
+  return pares.map(([k, v], i) => `<div class="c${i === iTop ? " top" : ""}"><b>${v || ""}</b><i style="height:${Math.max(4, v / max * 150)}px"></i><span>${esc(k)}</span></div>`).join(""); };
+const gauge = (pct, txt) => { const a = Math.PI * (1 - pct), x = 100 + 80 * Math.cos(a), y = 100 - 80 * Math.sin(a);
+  return `<svg viewBox="0 0 200 110"><defs><linearGradient id="gg"><stop offset="0" stop-color="#e96709"/><stop offset="1" stop-color="#fdcc03"/></linearGradient></defs><path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="rgba(26,19,21,.08)" stroke-width="18" stroke-linecap="round"/>${pct > 0 ? `<path d="M20 100 A80 80 0 0 1 ${x.toFixed(1)} ${y.toFixed(1)}" fill="none" stroke="url(#gg)" stroke-width="18" stroke-linecap="round"/>` : ""}</svg><div class="gv">${Math.round(pct * 100)}%</div><div class="gl">${txt}</div>`; };
+
 async function load() {
-  const [{ data: pr }, { data: tp }] = await Promise.all([
+  const [{ data: pr }, { data: tp }, { data: pg }, { data: uso }, { data: au }] = await Promise.all([
     supabase.from("academy_profiles").select("*").eq("role", "prescritor").order("created_at", { ascending: false }),
     supabase.from("academy_forum_topicos").select("id,titulo,corpo,categoria,autor_nome,respostas,ultima_em,fixado").order("ultima_em", { ascending: false }).limit(100),
+    supabase.from("academy_progresso").select("aula_id,segundos_assistidos,concluida"),
+    supabase.rpc("academy_uso_resumo", { d: 30 }),
+    supabase.from("academy_aulas").select("id,titulo"),
   ]);
   pros = pr || []; tops = tp || [];
   { let n = Math.max(0, ...pros.map((x) => x.fundador_num || 0));
     [...pros].sort((x, y) => new Date(x.created_at) - new Date(y.created_at)).forEach((x) => { if (!x.fundador_num) x.num = ++n; }); }
-  const hoje = new Date().toDateString();
-  $("#kpis").innerHTML = [
-    [pros.filter((x) => x.status === "aprovado").length, "profissionais ativos"],
-    [pros.filter((x) => x.fundador_num).length, "membros fundadores"],
-    [pros.filter((x) => new Date(x.created_at).toDateString() === hoje).length, "cadastros hoje"],
-    [pros.filter((x) => x.origem === "endurance-applied").length, "pelo QR do evento"],
-  ].map(([v, l]) => `<div class="st"><b>${v}</b><span>${l}</span></div>`).join("");
-  const dias = {};
-  [...pros].reverse().forEach((x) => { const d = new Date(x.created_at).toLocaleDateString("pt-BR"); dias[d] = (dias[d] || 0) + 1; });
-  $("#dias").innerHTML = barras(Object.entries(dias).slice(-14));
-  $("#prof").innerHTML = barras(conta(pros, "profissao"));
-  $("#mod").innerHTML = barras(conta(pros, "modalidade"));
+  const ativos = pros.filter((x) => x.status === "aprovado");
+  const novos7 = pros.filter((x) => agora - new Date(x.created_at) < 7 * DIA).length;
+  const comEnd = pros.filter(temEnd).length;
+  const prog = pg || [], concl = prog.filter((x) => x.concluida).length, horas = prog.reduce((s, x) => s + (x.segundos_assistidos || 0), 0) / 3600;
+  const k = uso?.kpi || {};
+  $("#kpis").innerHTML = `
+    <div class="glass k hot"><span class="lbl">Profissionais ativos</span><span class="val">${nf(ativos.length)}</span><span class="foot"><span class="pill2">+${novos7} em 7 dias</span>${nf(pros.filter((x) => x.fundador_num).length)} fundadores</span></div>
+    <div class="glass k"><span class="lbl">Acessaram nos últimos 7 dias</span><span class="val">${nf(k.semana)}</span><span class="foot"><span class="pill2">${ativos.length ? Math.round((k.semana || 0) / ativos.length * 100) : 0}% da base</span>${nf(k.hoje)} hoje</span></div>
+    <div class="glass k"><span class="lbl">Aulas concluídas</span><span class="val">${nf(concl)}</span><span class="foot">${nf(Math.round(horas))} h assistidas</span></div>
+    <div class="glass k"><span class="lbl">Endereços completos</span><span class="val">${nf(comEnd)}<small style="font-size:.45em;opacity:.55"> / ${nf(pros.length)}</small></span><span class="foot"><span class="pill2 ${comEnd / Math.max(1, pros.length) < .5 ? "r" : ""}">${nf(pros.length - comEnd)} sem endereço</span></span></div>`;
+  const sem = [];
+  for (let i = 9; i >= 0; i--) {
+    const fim = agora - i * 7 * DIA, ini = fim - 7 * DIA;
+    sem.push([new Date(ini + DIA).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" }), pros.filter((x) => { const t = +new Date(x.created_at); return t > ini && t <= fim; }).length]);
+  }
+  $("#sem").innerHTML = colunas(sem); $("#semTot").textContent = nf(sem.reduce((s, x) => s + x[1], 0)) + " em 10 semanas";
+  $("#gauge").innerHTML = gauge(comEnd / Math.max(1, pros.length), `${nf(comEnd)} de ${nf(pros.length)} cadastros`);
+  $("#uf").innerHTML = rank(conta(pros, (x) => (x.uf || "").toUpperCase()));
+  $("#prof").innerHTML = rank(conta(pros, (x) => x.profissao));
+  $("#mod").innerHTML = rank(conta(pros, (x) => x.modalidade));
+  const dias = (uso?.dias || []).slice(-30).map((d) => { const dt = d.dia || d.d || d.data; return [dt ? String(dt).slice(8, 10) : "", d.pessoas ?? d.n ?? d.total ?? 0]; });
+  $("#acc").innerHTML = dias.length ? colunas(dias) : '<p class="muted">Sem dados.</p>';
+  const nomes = Object.fromEntries((au || []).map((a) => [a.id, a.titulo]));
+  $("#aulasRk").innerHTML = rank(conta(prog.filter((x) => x.concluida), (x) => nomes[x.aula_id] || "Aula"), 6);
   render();
   $("#forum").innerHTML = tops.map((t) => `<tr><td><a href="../topico?id=${t.id}"><b>${t.fixado ? "📌 " : ""}${esc(t.titulo)}</b></a></td><td>${esc(t.autor_nome)}</td><td class="num">${t.respostas}</td><td>${fmtDate(t.ultima_em)}</td>
     <td style="white-space:nowrap;text-align:right"><button class="btn btn-ghost btn-sm" data-edit="${t.id}">Editar</button> <button class="btn btn-ghost btn-sm" data-fix="${t.id}">${t.fixado ? "Desafixar" : "Fixar"}</button> <button class="btn btn-danger btn-sm" data-del="${t.id}">Apagar</button></td></tr>`).join("") || '<tr><td colspan="5" class="empty">Nenhum tópico.</td></tr>';
 }
-function render() {
+function lista() {
   const q = $("#q").value.trim().toLowerCase();
-  const l = pros.filter((x) => !q || [x.nome, x.email, x.cidade, x.registro].join(" ").toLowerCase().includes(q));
-  $("#rows").innerHTML = l.map((x) => `<tr><td class="num">${x.fundador_num ? `<span class="pill ok">★ ${x.fundador_num}</span>` : `<span class="pill">${x.num}</span>`}</td><td><b>${esc(x.nome)}</b><div class="muted" style="font-size:12px">${esc(x.email)} · ${esc(x.profissao || "")}</div></td>
-    <td class="num">${esc([x.conselho, x.registro].filter(Boolean).join(" "))}</td><td>${esc([x.cidade, x.uf].filter(Boolean).join(" / "))}</td><td>${x.origem === "endurance-applied" ? "Evento" : "Site"}</td><td>${fmtDate(x.created_at)}</td>
+  return pros.filter((x) => (fEnd === "todos" || (fEnd === "com") === temEnd(x)) && (!q || [x.nome, x.email, x.cidade, x.uf, x.registro, x.telefone].join(" ").toLowerCase().includes(q)));
+}
+function render() {
+  $("#rows").innerHTML = lista().map((x) => `<tr><td class="num">${x.fundador_num ? `<span class="pill ok">★ ${x.fundador_num}</span>` : `<span class="pill">${x.num}</span>`}</td>
+    <td><b>${esc(x.nome)}</b><div class="muted" style="font-size:12px">${esc(x.email)} · ${esc(x.profissao || "")}</div></td>
+    <td style="white-space:nowrap">${esc(x.telefone || "—")}</td>
+    <td class="num">${esc([x.conselho, x.registro].filter(Boolean).join(" "))}</td>
+    <td class="addr">${temEnd(x) ? esc(endereco(x)) : `<span class="falta">Sem endereço</span>${x.cidade ? `<div class="muted" style="font-size:11.5px">${esc([x.cidade, x.uf].filter(Boolean).join("/"))}</div>` : ""}`}</td>
+    <td style="white-space:nowrap">${fmtDate(x.created_at)}</td>
     <td style="text-align:right">${!podeSuspender ? "" : x.status === "aprovado" ? `<button class="btn btn-ghost btn-sm" data-sus="${x.id}">Suspender</button>` : `<button class="btn btn-primary btn-sm" data-rea="${x.id}">Reativar</button>`}</td></tr>`).join("") || '<tr><td colspan="7" class="empty">Nenhum cadastro.</td></tr>';
 }
 $("#q").oninput = render;
+$("#tabs").onclick = (e) => { const t = e.target.dataset.t; if (!t) return; $("#tabs").querySelectorAll("button").forEach((b) => b.classList.toggle("on", b === e.target)); document.querySelectorAll("[data-p]").forEach((d) => (d.hidden = d.dataset.p !== t)); };
+$("#fEnd").onclick = (e) => { const f = e.target.dataset.f; if (!f) return; fEnd = f; $("#fEnd").querySelectorAll("button").forEach((b) => b.classList.toggle("on", b === e.target)); render(); };
 let editando = null;
 $("#edX").onclick = () => { $("#ed").hidden = true; editando = null; };
 $("#ed").onsubmit = async (e) => {
@@ -88,11 +143,13 @@ document.addEventListener("click", async (e) => {
   load();
 });
 $("#csv").onclick = () => {
-  const cols = ["fundador_num", "nome", "email", "telefone", "profissao", "conselho", "registro", "cep", "logradouro", "numero", "complemento", "bairro", "cidade", "uf", "modalidade", "origem", "status", "created_at"];
-  const csv = [cols.join(";"), ...pros.map((x) => cols.map((c) => `"${String(x[c] ?? "").replace(/"/g, '""')}"`).join(";"))].join("\n");
+  const cols = [["Nº", (x) => x.fundador_num || x.num], ["Nome", (x) => x.nome], ["E-mail", (x) => x.email], ["Celular", (x) => x.telefone], ["Profissão", (x) => x.profissao], ["Conselho", (x) => x.conselho], ["Registro", (x) => x.registro],
+    ["CEP", (x) => x.cep], ["Rua", (x) => x.logradouro], ["Número", (x) => x.numero], ["Complemento", (x) => x.complemento], ["Bairro", (x) => x.bairro], ["Cidade", (x) => x.cidade], ["UF", (x) => x.uf],
+    ["Endereço completo", (x) => (temEnd(x) ? endereco(x) : "")], ["Modalidade", (x) => x.modalidade], ["Origem", (x) => x.origem], ["Status", (x) => x.status], ["Cadastro", (x) => new Date(x.created_at).toLocaleDateString("pt-BR")]];
+  const csv = [cols.map((c) => c[0]).join(";"), ...lista().map((x) => cols.map((c) => `"${String(c[1](x) ?? "").replace(/"/g, '""')}"`).join(";"))].join("\n");
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob(["﻿" + csv], { type: "text/csv" }));
-  a.download = `academy-cadastros-${new Date().toISOString().slice(0, 10)}.csv`;
+  a.download = `academy-profissionais-${fEnd}-${new Date().toISOString().slice(0, 10)}.csv`;
   a.click();
 };
 load(); setInterval(load, 60000);

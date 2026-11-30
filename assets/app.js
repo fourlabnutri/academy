@@ -66,6 +66,10 @@ export async function guard(roles) {
 
 /* ---------- sidebar ---------- */
 export function shell(p, active) {
+  if (String(active).startsWith("admin/") && !document.documentElement.classList.contains("hub")) {
+    document.documentElement.classList.add("hub");
+    const l = document.createElement("link"); l.rel = "stylesheet"; l.href = root + "assets/admin-hub.css?v=1201"; document.head.appendChild(l);
+  }
   const items = [
     ["Aprender"],
     ["inicio", "Início", "home"],
