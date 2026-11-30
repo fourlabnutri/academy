@@ -1,13 +1,14 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="./favicon.ico"><link rel="stylesheet" href="./assets/academy.css?v=1113a"><script src="./config.js"></script><title>Trilha · FourLab Academy</title></head>
 <body><div class="shell"><div></div><main><section class="view read">
-  <span class="crumb"><a href="inicio">Início</a> / Trilha</span>
+  <a class="btn btn-ghost btn-sm voltar" href="aulas" style="margin-bottom:14px;display:inline-flex">← Voltar para Aulas</a>
+  <span class="crumb" style="display:block"><a href="aulas">Aulas</a> / <span id="cr">Trilha</span></span>
   <header class="tr-hero" id="hero"><div class="hero-in"><h1 id="t"></h1><p id="d"></p><div class="bar"><i id="bar"></i></div><small id="pr"></small></div></header>
   <div class="alist" id="lista"></div>
 </section></main></div>
 <script type="module">
 import { supabase, $, esc, guard, shell, qs, fmtDur, capaAula } from "./assets/app.js";
 const p = await guard(); if (!p) throw 0;
-shell(p, "trilha?slug=carboidratos-endurance");
+shell(p, "aulas");
 let id = qs("id");
 if (!id && qs("slug")) id = (await supabase.from("academy_trilhas").select("id").eq("slug", qs("slug")).maybeSingle()).data?.id;
 const [{ data: t }, { data: aulas }, { data: prog }] = await Promise.all([
@@ -18,7 +19,7 @@ const [{ data: t }, { data: aulas }, { data: prog }] = await Promise.all([
 if (!t) { location.replace("inicio"); throw 0; }
 document.title = t.titulo + " · FourLab Academy";
 $("#hero").style.setProperty("--img", `url('/assets/trilhas/${t.slug}.jpg')`);
-$("#t").textContent = t.titulo; $("#d").textContent = t.descricao || "";
+$("#t").textContent = t.titulo; $("#cr").textContent = t.titulo; $("#d").textContent = t.descricao || "";
 const done = new Set((prog || []).filter((x) => x.concluida).map((x) => x.aula_id));
 const l = aulas || [], d = l.filter((a) => done.has(a.id)).length, pct = l.length ? Math.round(d / l.length * 100) : 0;
 $("#bar").style.width = pct + "%"; $("#pr").textContent = `${d} de ${l.length} aulas concluídas`;

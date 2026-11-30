@@ -1,5 +1,6 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="./favicon.ico"><link rel="stylesheet" href="./assets/academy.css?v=1113a"><script src="./config.js"></script><title>Aula inaugural · FourLab Academy</title></head>
 <body><div class="shell"><div></div><main><section class="view">
+  <a class="btn btn-ghost btn-sm voltar" href="aulas" style="margin-bottom:14px;display:inline-flex">← Voltar para Aulas</a>
   <div class="lv" style="grid-template-columns:1fr">
     <div class="lv-main">
       <div class="video" id="video"></div>
@@ -22,7 +23,7 @@
 <script type="module">
 import { supabase, $, guard, shell, pandaUrl } from "./assets/app.js";
 const p = await guard(); if (!p) throw 0;
-shell(p, "live");
+shell(p, "aulas");
 let live, videoAtual;
 const dataLonga = (d) => new Date(d).toLocaleString("pt-BR", { weekday: "long", day: "2-digit", month: "long", hour: "2-digit", minute: "2-digit" });
 function falta(ms) {

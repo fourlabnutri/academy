@@ -69,7 +69,7 @@ export function shell(p, active) {
   const items = [
     ["Aprender"],
     ["inicio", "Início", "home"],
-    ["trilha?slug=carboidratos-endurance", "Aulas", "play"],
+    ["aulas", "Aulas", "play"],
     ["artigos", "Artigos", "doc"],
     ["forum", "Fórum", "chat"],
     ["ranking", "Ranking", "rank"],

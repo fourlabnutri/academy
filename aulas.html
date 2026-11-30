@@ -1,0 +1,35 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="./favicon.ico"><link rel="stylesheet" href="./assets/academy.css?v=1113a"><script src="./config.js"></script><title>Aulas · FourLab Academy</title>
+<style>.tema-tile{background-position:center 25%}.tema-tile .tema-sub{position:absolute;left:18px;bottom:44px;color:#fff;font-weight:800;font-size:15px;max-width:85%;text-shadow:0 2px 10px rgba(0,0,0,.6)}.tema-tile.off{filter:grayscale(.6);opacity:.75}</style></head>
+<body><div class="shell"><div></div><main><div class="topbar"><span class="crumb">Aulas</span><span class="avatar" id="meAv"></span></div>
+<section class="view">
+  <header class="page-head"><div><h1>Aulas</h1><div class="sub">Escolha o professor para ver as aulas do módulo.</div></div></header>
+  <div class="tema-grid" id="out"></div>
+</section></main></div>
+<script type="module">
+import { supabase, $, esc, guard, shell } from "./assets/app.js";
+const p = await guard(); if (!p) throw 0;
+shell(p, "aulas");
+const [{ data: ts }, { data: aulas }] = await Promise.all([
+  supabase.from("academy_trilhas").select("id,slug"),
+  supabase.from("academy_aulas").select("trilha_id,libera_em").eq("etapa", "publicado"),
+]);
+const agora = Date.now();
+const conta = (slug) => {
+  const t = (ts || []).find((x) => x.slug === slug); if (!t) return { n: 0, lib: 0 };
+  const as = (aulas || []).filter((a) => a.trilha_id === t.id);
+  return { n: as.length, lib: as.filter((a) => !a.libera_em || new Date(a.libera_em) <= agora).length };
+};
+const BLOCOS = [
+  { nome: "Marcelo Carvalho", tema: "Aula inaugural · Consumo de carboidratos e respostas adaptativas", foto: "marcelo", href: "live", info: "Gravação completa" },
+  { nome: "Paulo Mendes", tema: "Carboidratos no endurance", foto: "paulo", slug: "carboidratos-endurance" },
+  { nome: "Lázaro Nunes", tema: "Lactato, fadiga e bicarbonato", foto: "lazaro", slug: "lactato-bicarbonato", info: "Em breve" },
+  { nome: "Juliana Maciel", tema: "Hidratação e eletrólitos", foto: "juliana", slug: "hidratacao-eletrolitos" },
+];
+$("#out").innerHTML = BLOCOS.map((b) => {
+  const c = b.slug ? conta(b.slug) : null;
+  const info = c && c.n ? (c.lib ? `${c.lib} de ${c.n} aulas liberadas` : `${c.n} aulas · em breve`) : b.info || "Em breve";
+  const ok = b.href || (c && c.n);
+  const href = b.href || (c && c.n ? `trilha?slug=${b.slug}` : "");
+  return `<${ok ? `a href="${href}"` : "div"} class="tema-tile${ok ? "" : " off"}" style="--img:url('/assets/professores/${b.foto}.jpg')"><span class="tema-pill">${esc(b.nome)}</span><span class="tema-sub">${esc(b.tema)}</span><span class="tema-n">${esc(info)}</span></${ok ? "a" : "div"}>`;
+}).join("");
+</script></body></html>
