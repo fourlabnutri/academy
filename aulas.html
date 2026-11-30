@@ -1,9 +1,19 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="./favicon.ico"><link rel="stylesheet" href="./assets/academy.css?v=1113a"><script src="./config.js"></script><title>Aulas · FourLab Academy</title>
-<style>.tema-tile{background-position:center 25%}.tema-tile .tema-sub{position:absolute;left:18px;bottom:44px;color:#fff;font-weight:800;font-size:15px;max-width:85%;text-shadow:0 2px 10px rgba(0,0,0,.6)}.tema-tile.off{filter:grayscale(.6);opacity:.75}</style></head>
+<style>
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.ptile{position:relative;display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:4/5;border-radius:22px;overflow:hidden;color:#fff;text-decoration:none;background:var(--img) center 20%/cover;transition:.2s}
+.ptile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(20,14,20,.92) 85%)}
+.ptile>*{position:relative;z-index:1;margin:0 18px}
+.ptile:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(0,0,0,.45)}
+.ptile .pn{font-family:var(--font-title);font-weight:900;font-size:22px;line-height:1.1}
+.ptile .pt{font-size:14px;opacity:.9;margin-top:6px;line-height:1.35}
+.ptile .pc{display:inline-block;align-self:flex-start;margin:12px 18px 18px;font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;background:var(--orange);padding:5px 12px;border-radius:99px}
+.ptile.off{filter:grayscale(.7);opacity:.7;cursor:default}.ptile.off .pc{background:#555}
+</style></head>
 <body><div class="shell"><div></div><main><div class="topbar"><span class="crumb">Aulas</span><span class="avatar" id="meAv"></span></div>
 <section class="view">
   <header class="page-head"><div><h1>Aulas</h1><div class="sub">Escolha o professor para ver as aulas do módulo.</div></div></header>
-  <div class="tema-grid" id="out"></div>
+  <div class="pgrid" id="out"></div>
 </section></main></div>
 <script type="module">
 import { supabase, $, esc, guard, shell } from "./assets/app.js";
@@ -30,6 +40,6 @@ $("#out").innerHTML = BLOCOS.map((b) => {
   const info = c && c.n ? (c.lib ? `${c.lib} de ${c.n} aulas liberadas` : `${c.n} aulas · em breve`) : b.info || "Em breve";
   const ok = b.href || (c && c.n);
   const href = b.href || (c && c.n ? `trilha?slug=${b.slug}` : "");
-  return `<${ok ? `a href="${href}"` : "div"} class="tema-tile${ok ? "" : " off"}" style="--img:url('/assets/professores/${b.foto}.jpg')"><span class="tema-pill">${esc(b.nome)}</span><span class="tema-sub">${esc(b.tema)}</span><span class="tema-n">${esc(info)}</span></${ok ? "a" : "div"}>`;
+  return `<${ok ? `a href="${href}"` : "div"} class="ptile${ok ? "" : " off"}" style="--img:url('/assets/professores/${b.foto}.jpg')"><span class="pn">${esc(b.nome)}</span><span class="pt">${esc(b.tema)}</span><span class="pc">${esc(info)}</span></${ok ? "a" : "div"}>`;
 }).join("");
 </script></body></html>
