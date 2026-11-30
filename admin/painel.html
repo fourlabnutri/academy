@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR" class="hub"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="../favicon.ico"><link rel="stylesheet" href="../assets/academy.css?v=1113a"><link rel="stylesheet" href="../assets/admin-hub.css?v=1201"><script src="../config.js"></script><title>Painel · FourLab Academy</title></head>
+<!doctype html><html lang="pt-BR" class="hub"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="../favicon.ico"><link rel="stylesheet" href="../assets/academy.css?v=1113a"><link rel="stylesheet" href="../assets/admin-hub.css?v=1202"><script src="../config.js"></script><title>Painel · FourLab Academy</title></head>
 <body><div class="shell"><div></div><main><div class="topbar"><span class="crumb">FourLab Academy · Administração</span><span class="avatar" id="meAv"></span></div>
 <section class="view">
   <div class="page-head"><div><h1>Painel</h1></div></div>
@@ -82,7 +82,7 @@ async function load() {
   $("#kpis").innerHTML = `
     <div class="glass k hot"><span class="lbl">Profissionais ativos</span><span class="val">${nf(ativos.length)}</span><span class="foot"><span class="pill2">+${novos7} em 7 dias</span>${nf(pros.filter((x) => x.fundador_num).length)} fundadores</span></div>
     <div class="glass k"><span class="lbl">Acessaram nos últimos 7 dias</span><span class="val">${nf(k.semana)}</span><span class="foot"><span class="pill2">${ativos.length ? Math.round((k.semana || 0) / ativos.length * 100) : 0}% da base</span>${nf(k.hoje)} hoje</span></div>
-    <div class="glass k"><span class="lbl">Aulas concluídas</span><span class="val">${nf(concl)}</span><span class="foot">${nf(Math.round(horas))} h assistidas</span></div>
+    <div class="glass k"><span class="lbl">Aulas concluídas</span><span class="val">${nf(concl)}</span><span class="foot">${horas >= 1 ? nf(Math.round(horas)) + " h" : nf(Math.round(horas * 60)) + " min"} de aula assistidos</span></div>
     <div class="glass k"><span class="lbl">Endereços completos</span><span class="val">${nf(comEnd)}<small style="font-size:.45em;opacity:.55"> / ${nf(pros.length)}</small></span><span class="foot"><span class="pill2 ${comEnd / Math.max(1, pros.length) < .5 ? "r" : ""}">${nf(pros.length - comEnd)} sem endereço</span></span></div>`;
   const sem = [];
   for (let i = 9; i >= 0; i--) {
@@ -94,7 +94,7 @@ async function load() {
   $("#uf").innerHTML = rank(conta(pros, (x) => (x.uf || "").toUpperCase()));
   $("#prof").innerHTML = rank(conta(pros, (x) => x.profissao));
   $("#mod").innerHTML = rank(conta(pros, (x) => x.modalidade));
-  const dias = (uso?.dias || []).slice(-30).map((d) => { const dt = d.dia || d.d || d.data; return [dt ? String(dt).slice(8, 10) : "", d.pessoas ?? d.n ?? d.total ?? 0]; });
+  const dias = (uso?.dias || []).slice(-30).map((d) => { const dt = d.dia || d.d || d.data; return [dt ? String(dt).slice(8, 10) : "", d.usuarios ?? d.pessoas ?? 0]; });
   $("#acc").innerHTML = dias.length ? colunas(dias) : '<p class="muted">Sem dados.</p>';
   const nomes = Object.fromEntries((au || []).map((a) => [a.id, a.titulo]));
   $("#aulasRk").innerHTML = rank(conta(prog.filter((x) => x.concluida), (x) => nomes[x.aula_id] || "Aula"), 6);
