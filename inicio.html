@@ -76,20 +76,20 @@ $("#hero").innerHTML = emAnuncio ? `<div class="hero-aula hero-live" style="--im
   : prox ? `<a class="hero-aula" href="aula?id=${prox.id}" style="--img:url('${capaAula(prox.panda_video_id)}')"><div class="hero-in"><span class="kicker">${done.size ? "Continue de onde parou" : "Comece por aqui"}</span><h2>${esc(prox.titulo)}</h2><p>${esc(prox.professor || "")}${prox.duracao_seg ? " · " + fmtDur(prox.duracao_seg) : ""}</p><span class="btn btn-primary"><svg class="si" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg> Assistir aula</span></div></a>` : "";
 if (emAnuncio) $("#conduz").innerHTML = `<div class="card conduz"><p class="kicker">Quem conduz a aula inaugural</p>${profCard(MARCELO)}</div>`;
 
-/* destaque: primeiro módulo (Paulo Mendes) */
+/* destaque: módulo em lançamento (Juliana Maciel) */
 const dia = (d) => new Date(d).toLocaleDateString("pt-BR", { weekday: "short", day: "2-digit", month: "2-digit" }).replace(".", "");
-const m1 = (crono || []).filter((c) => c.trilha_slug === "carboidratos-endurance");
-const RES = ["O metabolismo e a dinâmica dos carboidratos nos esportes de endurance.", "Prescrição no intra-treino, treinamento intestinal e planejamento de provas."];
-const P = PROF[0];
+const m1 = (crono || []).filter((c) => c.trilha_slug === "hidratacao-eletrolitos");
+const RES = [];
+const P = PROF[2];
 $("#modulo1").innerHTML = `<section class="m1">
-  <div class="m1-foto"><img src="assets/professores/paulo.jpg" alt="Paulo Mendes"></div>
+  <div class="m1-foto"><img src="assets/professores/juliana.jpg" alt="Juliana Maciel"></div>
   <div class="m1-txt">
-    <span class="lv-pill">Primeiro módulo · lançamento</span>
-    <h2>Carboidratos no endurance</h2>
-    <p class="m1-sub">com <b>Paulo Mendes</b> · ${m1.length || 2} aulas · a primeira libera ${m1[0]?.libera_em ? dia(m1[0].libera_em) : "qui, 19/11"}</p>
-    <p class="m1-desc">Metabolismo, prescrição no intra-treino, treinamento intestinal e planejamento de provas: o módulo que abre o FourLab Academy, direto de quem vive o endurance na prática.</p>
+    <span class="lv-pill">Novo módulo · lançamento</span>
+    <h2>Hidratação e eletrólitos</h2>
+    <p class="m1-sub">com <b>Juliana Maciel</b> · ${m1.length || 3} aulas · ${m1.some((c) => c.liberada) ? "aulas saindo agora" : "a primeira libera " + (m1[0]?.libera_em ? dia(m1[0].libera_em) : "ter, 08/12")}</p>
+    <p class="m1-desc">Hidratação, reposição de eletrólitos e estratégia para treinos e provas longas, direto de quem vive o endurance na trilha e no consultório.</p>
     <div class="prof-tags">${P.tags.map(([a, b]) => `<span><b>${a}</b>${b}</span>`).join("")}</div>
-    <ol class="m1-aulas">${(m1.length ? m1 : [{ aula_titulo: "Carboidratos nos esportes de endurance" }, { aula_titulo: "Carboidrato no intra-treino e planejamento de provas" }]).map((c, k) => `<li><i>Aula ${k + 1}</i><div><b>${esc(c.aula_titulo)}</b><span>${RES[k] || ""}</span></div><em>${c.liberada ? `<a href="aula?id=${c.aula_id}">Assistir</a>` : c.libera_em ? dia(c.libera_em) : ""}</em></li>`).join("")}</ol>
+    <ol class="m1-aulas">${(m1.length ? m1 : [{ aula_titulo: "Aula 1" }, { aula_titulo: "Aula 2" }, { aula_titulo: "Aula 3" }]).map((c, k) => `<li><i>Aula ${k + 1}</i><div><b>${esc(c.aula_titulo)}</b><span>${RES[k] || ""}</span></div><em>${c.liberada ? `<a href="aula?id=${c.aula_id}">Assistir</a>` : c.libera_em ? dia(c.libera_em) : ""}</em></li>`).join("")}</ol>
     <div class="bio"><p>${esc(P.bio)}</p><button class="bio-mais" type="button" aria-label="Ler mais"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></div>
   </div>
   <div class="spoiler" id="spoiler"></div>
