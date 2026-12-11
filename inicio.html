@@ -101,7 +101,7 @@ const mostraVideo = (novo) => {
   $("#spoiler").innerHTML = `<div class="sp-head"><span class="lv-pill">Spoiler liberado</span><b>Um trecho da aula 1 com Paulo Mendes</b></div><video src="assets/spoiler/paulo-m1.mp4" poster="assets/spoiler/paulo-m1.jpg" controls playsinline ${novo ? "autoplay" : ""}></video>${novo ? '<p class="sp-ok">+10 pontos no ranking. Obrigado pela resposta!</p>' : ""}`;
 };
 if (p.demo_agora || !emAnuncio) $("#spoiler").remove();
-if (!emAnuncio) { const pl = $("#modulo1 .lv-pill"); if (pl) pl.textContent = "Primeiro módulo · disponível agora"; }
+if (!emAnuncio) { const pl = $("#modulo1 .lv-pill"); if (pl) pl.textContent = "Novo módulo · disponível agora"; }
 const { data: jaResp } = p.demo_agora ? { data: null } : await supabase.from("academy_pesquisa").select("resposta").eq("user_id", p.id).eq("chave", SPK).maybeSingle();
 if (p.demo_agora || !emAnuncio) {}
 else if (jaResp) mostraVideo(false);
