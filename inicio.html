@@ -30,7 +30,7 @@
   <a class="cta-forum" href="forum"><div><h3>Discuta com outros prescritores</h3><p>Debates das aulas, casos clínicos e contato direto com a equipe.</p></div><span>Abrir fórum →</span></a>
 </section></main></div>
 <script type="module">
-const CAPAS = ["carboidratos-endurance"];
+const CAPAS = ["carboidratos-endurance", "lactato-bicarbonato", "hidratacao-eletrolitos"];
 import { supabase, $, esc, guard, shell, fmtDur, capaAula, isStaff } from "./assets/app.js";
 const p = await guard(); if (!p) throw 0;
 shell(p, "inicio");
